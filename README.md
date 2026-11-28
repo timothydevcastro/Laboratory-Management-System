@@ -16,7 +16,7 @@ A web-based system for a university laboratory custodian to monitor equipment st
 
 ## Download
 
-Download the **[complete package ZIP](https://github.com/timothydevcastro/Laboratory-Management-System/releases/download/v1.0.0-windows/De_Castro_Timothy_SE2_Finals_Culminating_Activity_FIXED.zip)**. It contains:
+Download the **[complete package ZIP](https://github.com/timothydevcastro/Laboratory-Management-System/releases/download/v1.0.0-windows/De_Castro_Timothy_SE2_Finals_Culminating_Activity.zip)**. It contains:
 
 | Folder | Contents |
 |---|---|

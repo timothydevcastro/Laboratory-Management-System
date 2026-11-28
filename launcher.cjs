@@ -1,0 +1,52 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const port = Number(process.env.LAB_APP_PORT) || 8000;
+
+const files = {
+  '/': ['index.html', 'text/html; charset=utf-8'],
+  '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
+  '/src/app.js': ['src/app.js', 'text/javascript; charset=utf-8'],
+  '/src/store.js': ['src/store.js', 'text/javascript; charset=utf-8'],
+};
+
+const server = http.createServer((request, response) => {
+  const route = files[new URL(request.url, 'http://localhost').pathname];
+  if (!route) {
+    response.writeHead(404);
+    response.end('Not found');
+    return;
+  }
+
+  const [filename, contentType] = route;
+  fs.readFile(path.join(__dirname, filename), (error, data) => {
+    if (error) {
+      response.writeHead(500);
+      response.end('Could not load the app');
+      return;
+    }
+    response.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+    response.end(data);
+  });
+});
+
+server.on('error', error => {
+  console.error(`Could not start the app: ${error.message}`);
+  process.exitCode = 1;
+});
+
+server.listen(port, '127.0.0.1', () => {
+  const url = `http://localhost:${port}`;
+  console.log(`Laboratory Equipment Borrowing System is running at ${url}`);
+  console.log('Keep this window open while using the app. Close it to stop.');
+
+  if (process.platform === 'win32') {
+    const browser = spawn('cmd.exe', ['/c', 'start', '', url], {
+      detached: true,
+      stdio: 'ignore',
+    });
+    browser.unref();
+  }
+});

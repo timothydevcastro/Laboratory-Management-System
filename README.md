@@ -4,6 +4,14 @@ A small web app for a laboratory custodian to check equipment stock, record borr
 
 ## Open the app
 
+### Windows: one-click version
+
+Download `Laboratory-Equipment-Borrowing-System.exe` from the project release, then double-click it. A console window starts the app and your default browser opens automatically. Keep the console window open while using the app; close it to stop the app. The executable includes the app and does not require Node.js or Python on the user's computer.
+
+Windows may show a SmartScreen warning because this school-project executable is not code-signed. If you prefer, use the source instructions below instead.
+
+### From source
+
 Do not double-click `index.html`. The app uses JavaScript modules, which browsers may block when a page is opened as a `file://` URL. Serve the folder locally instead:
 
 ```bash
@@ -21,3 +29,14 @@ npm test
 ```
 
 The app stores equipment and transaction records in your browser's local storage. It starts with five equipment types and two sample transactions. Use the same browser to see your saved records again.
+
+## Build the Windows executable
+
+On a development computer with Node.js and npm installed:
+
+```bash
+npm ci
+npm run build:windows
+```
+
+The executable is written to `dist/`. It targets 64-bit Windows.

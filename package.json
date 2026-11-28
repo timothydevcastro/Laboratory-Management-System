@@ -14,7 +14,8 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "test": "node --test",
-    "build:windows": "pkg . --targets node24-win-x64 --output dist/Laboratory-Equipment-Borrowing-System.exe"
+    "build:windows": "pkg . --targets node24-win-x64 --output dist/Laboratory-Equipment-Borrowing-System.exe",
+    "build:mac": "pkg . --targets node24-macos-arm64 --output dist/Laboratory-Equipment-Borrowing-System && sh scripts/package-mac.sh"
   },
   "devDependencies": {
     "@yao-pkg/pkg": "^6.26.0"

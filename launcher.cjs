@@ -42,8 +42,10 @@ server.listen(port, '127.0.0.1', () => {
   console.log(`Laboratory Equipment Borrowing System is running at ${url}`);
   console.log('Keep this window open while using the app. Close it to stop.');
 
-  if (process.platform === 'win32') {
-    const browser = spawn('cmd.exe', ['/c', 'start', '', url], {
+  if (process.platform === 'win32' || process.platform === 'darwin') {
+    const command = process.platform === 'win32' ? 'cmd.exe' : 'open';
+    const args = process.platform === 'win32' ? ['/c', 'start', '', url] : [url];
+    const browser = spawn(command, args, {
       detached: true,
       stdio: 'ignore',
     });

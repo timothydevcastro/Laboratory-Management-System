@@ -6,7 +6,7 @@ A small web app for a laboratory custodian to check equipment stock, record borr
 
 ### Windows: one-click version
 
-Download `Laboratory-Equipment-Borrowing-System.exe` from the project release, then double-click it. A console window starts the app and your default browser opens automatically. Keep the console window open while using the app; close it to stop the app. The executable includes the app and does not require Node.js or Python on the user's computer.
+Download [Laboratory-Equipment-Borrowing-System.exe](https://github.com/timothydevcastro/Laboratory-Management-System/releases/download/v1.0.0-windows/Laboratory-Equipment-Borrowing-System.exe), then double-click it. A console window starts the app and your default browser opens automatically. Keep the console window open while using the app; close it to stop the app. The executable includes the app and does not require Node.js or Python on the user's computer.
 
 Windows may show a SmartScreen warning because this school-project executable is not code-signed. If you prefer, use the source instructions below instead.
 

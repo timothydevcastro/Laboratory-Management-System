@@ -2,7 +2,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
-const port = Number(process.env.LAB_APP_PORT) || 8000;
+let port = Number(process.env.LAB_APP_PORT) || 8000;
+const fallbackPorts = [8765, 8766, 8767, 8768, 8769];
 
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -33,11 +34,16 @@ const server = http.createServer((request, response) => {
 });
 
 server.on('error', error => {
+  if (error.code === 'EADDRINUSE' && !process.env.LAB_APP_PORT && fallbackPorts.length) {
+    port = fallbackPorts.shift();
+    server.listen(port, '127.0.0.1');
+    return;
+  }
   console.error(`Could not start the app: ${error.message}`);
   process.exitCode = 1;
 });
 
-server.listen(port, '127.0.0.1', () => {
+server.on('listening', () => {
   const url = `http://localhost:${port}`;
   console.log(`Laboratory Equipment Borrowing System is running at ${url}`);
   console.log('Keep this window open while using the app. Close it to stop.');
@@ -52,3 +58,5 @@ server.listen(port, '127.0.0.1', () => {
     browser.unref();
   }
 });
+
+server.listen(port, '127.0.0.1');

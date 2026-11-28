@@ -16,7 +16,7 @@ A web-based system for a university laboratory custodian to monitor equipment st
 
 ## Download
 
-Download the **[complete package](https://github.com/timothydevcastro/Laboratory-Management-System/releases/latest)** from the Releases page. It contains:
+Download the **[complete package ZIP](https://github.com/timothydevcastro/Laboratory-Management-System/releases/download/v1.0.0-windows/De_Castro_Timothy_SE2_Finals_Culminating_Activity_FIXED.zip)**. It contains:
 
 | Folder | Contents |
 |---|---|
@@ -30,7 +30,7 @@ Download the **[complete package](https://github.com/timothydevcastro/Laboratory
 
 The app opens in your default browser. Keep it running while you use the system. No Node.js, Python, or terminal commands are needed.
 
-The apps are not code-signed, so Windows or macOS may ask you to approve the first launch.
+The Windows app is not code-signed, and the Mac app is not notarized. Windows or macOS may ask you to approve the first launch. The launcher uses another local port if 8000 is busy.
 
 ## Run from source
 
@@ -58,10 +58,10 @@ On an Apple Silicon Mac with Node.js installed:
 
 ```bash
 npm ci
-npm run build:desktop
+npm run build:submission
 ```
 
-This builds the Windows executable, the Mac app, and the combined ZIP in `dist/`. Use `npm run build:windows` or `npm run build:mac` to build one platform only.
+This builds the Windows executable, the Mac app, and a ZIP containing both apps and the source code in `dist/`. Use `npm run build:windows` or `npm run build:mac` to build one platform only.
 
 ## Project structure
 

@@ -1,29 +1,48 @@
+[README.md](https://github.com/user-attachments/files/35539140/README.md)
 # Laboratory Equipment Borrowing System
 
-A small web app for a laboratory custodian to check equipment stock, record borrowing, and process returns.
+A web-based system for a university laboratory custodian to monitor equipment stock, record borrowing transactions, and process returns. Built for the Software Engineering 2 Finals Culminating Activity.
 
-## Open the app
+**De Castro, Timothy Rhine L.** · BCS43
 
-Download the [desktop ZIP](https://github.com/timothydevcastro/Laboratory-Management-System/releases/download/v1.0.0-windows/Laboratory-Equipment-Borrowing-System-Desktop.zip) and extract it. The folder contains both apps:
+## Features
 
-- **Mac (Apple Silicon):** Double-click `Laboratory Equipment Borrowing System.app`.
-- **Windows (64-bit):** Double-click `Laboratory-Equipment-Borrowing-System.exe`.
+- Dashboard showing total, available, and borrowed units for each equipment item
+- Borrowing form that records the student name, student ID, equipment, and quantity
+- Automatic stock decrease on borrowing and restoration on return
+- Transaction records with Borrowed and Returned status and a status filter
+- Validation for empty fields, invalid quantities, insufficient stock, and duplicate returns
+- Records saved in the browser, so they remain after the app is closed
 
-The app opens your default browser. No commands, Node.js, or Python are needed to use these packaged apps. Keep the app running while using it.
+## Download
 
-The Mac app has an ad hoc signature but is not notarized by Apple, and the Windows app is not code-signed. Either system may ask you to approve the first launch.
+Download the **[complete package](https://github.com/timothydevcastro/Laboratory-Management-System/releases/latest)** from the Releases page. It contains:
 
-### From source
+| Folder | Contents |
+|---|---|
+| `Desktop App/` | Ready-to-run program for Windows (`.exe`) and Mac (`.app`) |
+| `Source Code/` | Full source code and automated tests |
 
-Do not double-click `index.html`. The app uses JavaScript modules, which browsers may block when a page is opened as a `file://` URL. Serve the folder locally instead:
+### Run the desktop app
+
+- **Windows (64-bit):** double-click `Laboratory-Equipment-Borrowing-System.exe`
+- **Mac (Apple Silicon):** double-click `Laboratory Equipment Borrowing System.app`
+
+The app opens in your default browser. Keep it running while you use the system. No Node.js, Python, or terminal commands are needed.
+
+The apps are not code-signed, so Windows or macOS may ask you to approve the first launch.
+
+## Run from source
+
+Do not open `index.html` directly, because browsers block JavaScript modules on `file://` pages. Serve the folder instead:
 
 ```bash
 npm start
 ```
 
-Then open [http://localhost:8000](http://localhost:8000) in your browser. Keep the terminal open while using the app; press `Ctrl+C` to stop the server.
+Then open [http://localhost:8000](http://localhost:8000). Press `Ctrl+C` to stop.
 
-`npm start` runs Python's built-in web server, so you need Node.js/npm and Python 3 installed. It does not download any packages. If you have Python 3 but not npm, run `python3 -m http.server 8000` in this folder instead.
+`npm start` uses Python's built-in web server, so Python 3 must be installed. Without npm, run `python3 -m http.server 8000` in this folder.
 
 ## Tests
 
@@ -31,17 +50,39 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser. Keep t
 npm test
 ```
 
-The app stores equipment and transaction records in your browser's local storage. It starts with five equipment types and two sample transactions. Use the same browser to see your saved records again.
+The tests cover the five required test cases (TC-01 to TC-05), invalid quantity entries, and saving records across a reload.
 
-## Build the Windows executable
+## Build the desktop apps
 
-On a development computer with Node.js and npm installed:
+On an Apple Silicon Mac with Node.js installed:
 
 ```bash
 npm ci
-npm run build:windows
+npm run build:desktop
 ```
 
-The executable is written to `dist/`. It targets 64-bit Windows.
+This builds the Windows executable, the Mac app, and the combined ZIP in `dist/`. Use `npm run build:windows` or `npm run build:mac` to build one platform only.
 
-To build both apps and the combined ZIP on an Apple Silicon Mac, run `npm run build:desktop`. The Windows binary was cross-compiled on macOS and has not yet been tested on Windows hardware.
+## Project structure
+
+| File | Purpose |
+|---|---|
+| `src/store.js` | Equipment data and all borrowing, return, and validation rules |
+| `src/app.js` | Dashboard, Borrow Equipment, and Transaction Records screens |
+| `styles.css` | Interface styling |
+| `launcher.cjs` | Local server used by the desktop apps |
+| `test/store.test.js` | Automated tests |
+
+## Initial equipment
+
+| ID | Equipment | Quantity |
+|---|---|---|
+| EQ001 | Keyboard | 10 |
+| EQ002 | Mouse | 15 |
+| EQ003 | HDMI Cable | 5 |
+| EQ004 | Projector | 3 |
+| EQ005 | Headset | 8 |
+
+## Design
+
+Figma prototype: [Laboratory Equipment Borrowing System, Task 3 Prototype](https://www.figma.com/design/h0Z1Jkt0xHCkJHRZFp30en/Laboratory-Equipment-Borrowing-System-%E2%80%94-Task-3-Prototype?node-id=0-1&t=6gZ4C19Ul9Sy9cYW-1)
